@@ -1,0 +1,91 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# config.yaml — Auth Anomaly Detector Configuration
+#
+# IMPORTANT: Change thresholds HERE, not in the Python code.
+# This is the industry standard approach called "configuration-driven design".
+# It means you can tune detection sensitivity without touching or redeploying code.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── File Paths ────────────────────────────────────────────────────────────────
+paths:
+  raw_logs:       "data/auth_logs.csv"
+  alerts_output:  "alerts.json"
+  mitre_mapping:  "mitre_mapping.json"
+
+# ── Detector Thresholds ───────────────────────────────────────────────────────
+detectors:
+
+  brute_force:
+    fail_threshold:   5    # min failed attempts to flag
+    window_minutes:   5    # rolling time window (minutes)
+
+  impossible_travel:
+    max_minutes_between: 60  # logins from different countries within this many minutes
+
+  credential_stuffing:
+    distinct_users_threshold: 8   # min distinct usernames from one IP
+    window_minutes:           10  # sliding window (minutes)
+
+  off_hours:
+    start_hour: 0    # 12 AM (midnight) — inclusive
+    end_hour:   5    # 5 AM — inclusive
+
+  new_device:
+    enabled: true
+
+  password_spraying:
+    distinct_users_threshold:     6     # min distinct usernames from one IP
+    window_minutes:               30    # sliding window (minutes)
+    min_attempts_per_user_ratio:  0.75  # ratio threshold (spraying ≈ 1.0)
+
+  mfa_bypass:
+    mfa_fail_threshold: 3    # min consecutive MFA failures before flagging
+    window_minutes:     10   # window to observe the fail→success pattern
+
+  privilege_escalation:
+    privileged_roles:     ["admin", "superuser"]
+    baseline_fraction:    0.30   # first 30% of events build the "known IPs" baseline
+
+  account_takeover:
+    off_hours_start:   0    # off-hours window for ATO detection (same as off_hours)
+    off_hours_end:     5
+    lookback_minutes:  60   # how far back to look for prior fails
+
+  suspicious_ip:
+    # Countries considered high-risk based on threat intelligence.
+    # In production this would pull from a live TI feed (e.g. AbuseIPDB).
+    suspicious_countries:
+      - "North Korea"
+      - "Iran"
+      - "Belarus"
+      - "Syria"
+      - "Cuba"
+
+  multiple_failed_logins:
+    distinct_ip_threshold: 3    # min distinct failing IPs targeting one user
+    window_minutes:        60   # sliding window (minutes)
+
+# ── Risk Weights ──────────────────────────────────────────────────────────────
+# Each detector contributes this many points to the final 0-100 risk score.
+# Weights are additive and capped at 100.
+# Tune these to match your organisation's risk appetite.
+risk_weights:
+  brute_force:            40
+  impossible_travel:      50
+  credential_stuffing:    45
+  off_hours:              15
+  new_device:             10
+  password_spraying:      35
+  mfa_bypass:             60
+  privilege_escalation:   55
+  account_takeover:       65
+  suspicious_ip:          30
+  multiple_failed_logins: 25
+
+# ── Severity Thresholds ───────────────────────────────────────────────────────
+# Risk score → severity label mapping.
+# Anything below the 'medium' threshold is classified as 'Low'.
+severity_thresholds:
+  critical: 80
+  high:     50
+  medium:   20

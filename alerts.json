@@ -1,0 +1,336 @@
+[
+  {
+    "alert_id": "ALT-2026-00001",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "carol",
+    "detections": [
+      "account_takeover",
+      "brute_force",
+      "credential_stuffing",
+      "impossible_travel",
+      "mfa_bypass",
+      "multiple_failed_logins",
+      "new_device",
+      "off_hours",
+      "password_spraying",
+      "privilege_escalation"
+    ],
+    "detection_count": 10,
+    "risk_score": 100,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1078 - Valid Accounts",
+      "T1078.002 - Valid Accounts: Domain Accounts",
+      "T1078.003 - Valid Accounts: Local Accounts",
+      "T1110 - Brute Force",
+      "T1110.003 - Brute Force: Password Spraying",
+      "T1110.004 - Brute Force: Credential Stuffing",
+      "T1111 - Multi-Factor Authentication Interception"
+    ],
+    "recommended_action": "Lock account; contact user via phone/alternative email; force full credential reset including MFA; review all actions taken in session; file security incident. | Lock account after threshold; enforce account lockout policy; enable MFA; block source IP temporarily. | Block source IP; enforce CAPTCHA / rate limiting; notify all affected users; force password reset; check for breach exposure. | Lock account immediately; verify with user via out-of-band contact; force MFA re-enrollment; review all recent sessions. | Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2. | Temporarily lock targeted account; alert user; implement CAPTCHA; block the IP subnet range; investigate botnet infrastructure. | Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h. | Verify business justification with user; flag for manual SOC review; check subsequent actions in session. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins. | Revoke elevated session immediately; audit all admin actions in the last 24h; verify identity with user's manager; review role assignment history."
+  },
+  {
+    "alert_id": "ALT-2026-00002",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "dave",
+    "detections": [
+      "account_takeover",
+      "brute_force",
+      "impossible_travel",
+      "mfa_bypass",
+      "new_device",
+      "off_hours",
+      "password_spraying",
+      "suspicious_ip"
+    ],
+    "detection_count": 8,
+    "risk_score": 100,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1078 - Valid Accounts",
+      "T1078.002 - Valid Accounts: Domain Accounts",
+      "T1090 - Proxy",
+      "T1110 - Brute Force",
+      "T1110.003 - Brute Force: Password Spraying",
+      "T1111 - Multi-Factor Authentication Interception"
+    ],
+    "recommended_action": "Lock account; contact user via phone/alternative email; force full credential reset including MFA; review all actions taken in session; file security incident. | Lock account after threshold; enforce account lockout policy; enable MFA; block source IP temporarily. | Lock account immediately; verify with user via out-of-band contact; force MFA re-enrollment; review all recent sessions. | Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2. | Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h. | Verify business justification with user; flag for manual SOC review; check subsequent actions in session. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins. | Block IP range; geo-restrict if policy permits; review login for success vs failure; check for data exfiltration in subsequent actions; enrich with threat intel."
+  },
+  {
+    "alert_id": "ALT-2026-00003",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "alice",
+    "detections": [
+      "account_takeover",
+      "credential_stuffing",
+      "impossible_travel",
+      "mfa_bypass",
+      "multiple_failed_logins",
+      "new_device",
+      "off_hours",
+      "password_spraying",
+      "suspicious_ip"
+    ],
+    "detection_count": 9,
+    "risk_score": 100,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1078 - Valid Accounts",
+      "T1078.002 - Valid Accounts: Domain Accounts",
+      "T1090 - Proxy",
+      "T1110 - Brute Force",
+      "T1110.003 - Brute Force: Password Spraying",
+      "T1110.004 - Brute Force: Credential Stuffing",
+      "T1111 - Multi-Factor Authentication Interception"
+    ],
+    "recommended_action": "Lock account; contact user via phone/alternative email; force full credential reset including MFA; review all actions taken in session; file security incident. | Block source IP; enforce CAPTCHA / rate limiting; notify all affected users; force password reset; check for breach exposure. | Lock account immediately; verify with user via out-of-band contact; force MFA re-enrollment; review all recent sessions. | Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2. | Temporarily lock targeted account; alert user; implement CAPTCHA; block the IP subnet range; investigate botnet infrastructure. | Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h. | Verify business justification with user; flag for manual SOC review; check subsequent actions in session. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins. | Block IP range; geo-restrict if policy permits; review login for success vs failure; check for data exfiltration in subsequent actions; enrich with threat intel."
+  },
+  {
+    "alert_id": "ALT-2026-00004",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "erin",
+    "detections": [
+      "account_takeover",
+      "impossible_travel",
+      "mfa_bypass",
+      "new_device",
+      "off_hours",
+      "password_spraying",
+      "privilege_escalation",
+      "suspicious_ip"
+    ],
+    "detection_count": 8,
+    "risk_score": 100,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1078 - Valid Accounts",
+      "T1078.002 - Valid Accounts: Domain Accounts",
+      "T1078.003 - Valid Accounts: Local Accounts",
+      "T1090 - Proxy",
+      "T1110.003 - Brute Force: Password Spraying",
+      "T1111 - Multi-Factor Authentication Interception"
+    ],
+    "recommended_action": "Lock account; contact user via phone/alternative email; force full credential reset including MFA; review all actions taken in session; file security incident. | Lock account immediately; verify with user via out-of-band contact; force MFA re-enrollment; review all recent sessions. | Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2. | Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h. | Verify business justification with user; flag for manual SOC review; check subsequent actions in session. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins. | Revoke elevated session immediately; audit all admin actions in the last 24h; verify identity with user's manager; review role assignment history. | Block IP range; geo-restrict if policy permits; review login for success vs failure; check for data exfiltration in subsequent actions; enrich with threat intel."
+  },
+  {
+    "alert_id": "ALT-2026-00005",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "grace",
+    "detections": [
+      "account_takeover",
+      "impossible_travel",
+      "mfa_bypass",
+      "new_device",
+      "off_hours",
+      "password_spraying",
+      "privilege_escalation"
+    ],
+    "detection_count": 7,
+    "risk_score": 100,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1078 - Valid Accounts",
+      "T1078.002 - Valid Accounts: Domain Accounts",
+      "T1078.003 - Valid Accounts: Local Accounts",
+      "T1110.003 - Brute Force: Password Spraying",
+      "T1111 - Multi-Factor Authentication Interception"
+    ],
+    "recommended_action": "Lock account; contact user via phone/alternative email; force full credential reset including MFA; review all actions taken in session; file security incident. | Lock account immediately; verify with user via out-of-band contact; force MFA re-enrollment; review all recent sessions. | Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2. | Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h. | Verify business justification with user; flag for manual SOC review; check subsequent actions in session. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins. | Revoke elevated session immediately; audit all admin actions in the last 24h; verify identity with user's manager; review role assignment history."
+  },
+  {
+    "alert_id": "ALT-2026-00007",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "heidi",
+    "detections": [
+      "account_takeover",
+      "credential_stuffing",
+      "mfa_bypass",
+      "multiple_failed_logins",
+      "new_device",
+      "off_hours",
+      "suspicious_ip"
+    ],
+    "detection_count": 7,
+    "risk_score": 100,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1078 - Valid Accounts",
+      "T1078.002 - Valid Accounts: Domain Accounts",
+      "T1090 - Proxy",
+      "T1110 - Brute Force",
+      "T1110.004 - Brute Force: Credential Stuffing",
+      "T1111 - Multi-Factor Authentication Interception"
+    ],
+    "recommended_action": "Lock account; contact user via phone/alternative email; force full credential reset including MFA; review all actions taken in session; file security incident. | Block source IP; enforce CAPTCHA / rate limiting; notify all affected users; force password reset; check for breach exposure. | Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2. | Temporarily lock targeted account; alert user; implement CAPTCHA; block the IP subnet range; investigate botnet infrastructure. | Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h. | Verify business justification with user; flag for manual SOC review; check subsequent actions in session. | Block IP range; geo-restrict if policy permits; review login for success vs failure; check for data exfiltration in subsequent actions; enrich with threat intel."
+  },
+  {
+    "alert_id": "ALT-2026-00012",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "bob",
+    "detections": [
+      "account_takeover",
+      "mfa_bypass",
+      "new_device",
+      "off_hours"
+    ],
+    "detection_count": 4,
+    "risk_score": 100,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1078 - Valid Accounts",
+      "T1078.002 - Valid Accounts: Domain Accounts",
+      "T1111 - Multi-Factor Authentication Interception"
+    ],
+    "recommended_action": "Lock account; contact user via phone/alternative email; force full credential reset including MFA; review all actions taken in session; file security incident. | Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2. | Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h. | Verify business justification with user; flag for manual SOC review; check subsequent actions in session."
+  },
+  {
+    "alert_id": "ALT-2026-00013",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "frank",
+    "detections": [
+      "account_takeover",
+      "mfa_bypass",
+      "new_device",
+      "off_hours",
+      "password_spraying"
+    ],
+    "detection_count": 5,
+    "risk_score": 100,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1078 - Valid Accounts",
+      "T1078.002 - Valid Accounts: Domain Accounts",
+      "T1110.003 - Brute Force: Password Spraying",
+      "T1111 - Multi-Factor Authentication Interception"
+    ],
+    "recommended_action": "Lock account; contact user via phone/alternative email; force full credential reset including MFA; review all actions taken in session; file security incident. | Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2. | Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h. | Verify business justification with user; flag for manual SOC review; check subsequent actions in session. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
+  },
+  {
+    "alert_id": "ALT-2026-00006",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "guest",
+    "detections": [
+      "credential_stuffing",
+      "password_spraying"
+    ],
+    "detection_count": 2,
+    "risk_score": 80,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1110.003 - Brute Force: Password Spraying",
+      "T1110.004 - Brute Force: Credential Stuffing"
+    ],
+    "recommended_action": "Block source IP; enforce CAPTCHA / rate limiting; notify all affected users; force password reset; check for breach exposure. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
+  },
+  {
+    "alert_id": "ALT-2026-00008",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "manager",
+    "detections": [
+      "credential_stuffing",
+      "password_spraying"
+    ],
+    "detection_count": 2,
+    "risk_score": 80,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1110.003 - Brute Force: Password Spraying",
+      "T1110.004 - Brute Force: Credential Stuffing"
+    ],
+    "recommended_action": "Block source IP; enforce CAPTCHA / rate limiting; notify all affected users; force password reset; check for breach exposure. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
+  },
+  {
+    "alert_id": "ALT-2026-00009",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "root",
+    "detections": [
+      "credential_stuffing",
+      "password_spraying"
+    ],
+    "detection_count": 2,
+    "risk_score": 80,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1110.003 - Brute Force: Password Spraying",
+      "T1110.004 - Brute Force: Credential Stuffing"
+    ],
+    "recommended_action": "Block source IP; enforce CAPTCHA / rate limiting; notify all affected users; force password reset; check for breach exposure. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
+  },
+  {
+    "alert_id": "ALT-2026-00010",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "support",
+    "detections": [
+      "credential_stuffing",
+      "password_spraying"
+    ],
+    "detection_count": 2,
+    "risk_score": 80,
+    "severity": "Critical",
+    "mitre_attack": [
+      "T1110.003 - Brute Force: Password Spraying",
+      "T1110.004 - Brute Force: Credential Stuffing"
+    ],
+    "recommended_action": "Block source IP; enforce CAPTCHA / rate limiting; notify all affected users; force password reset; check for breach exposure. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
+  },
+  {
+    "alert_id": "ALT-2026-00011",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "sysadmin",
+    "detections": [
+      "credential_stuffing"
+    ],
+    "detection_count": 1,
+    "risk_score": 45,
+    "severity": "Medium",
+    "mitre_attack": [
+      "T1110.004 - Brute Force: Credential Stuffing"
+    ],
+    "recommended_action": "Block source IP; enforce CAPTCHA / rate limiting; notify all affected users; force password reset; check for breach exposure."
+  },
+  {
+    "alert_id": "ALT-2026-00014",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "admin",
+    "detections": [
+      "password_spraying"
+    ],
+    "detection_count": 1,
+    "risk_score": 35,
+    "severity": "Medium",
+    "mitre_attack": [
+      "T1110.003 - Brute Force: Password Spraying"
+    ],
+    "recommended_action": "Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
+  },
+  {
+    "alert_id": "ALT-2026-00015",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "helpdesk",
+    "detections": [
+      "password_spraying"
+    ],
+    "detection_count": 1,
+    "risk_score": 35,
+    "severity": "Medium",
+    "mitre_attack": [
+      "T1110.003 - Brute Force: Password Spraying"
+    ],
+    "recommended_action": "Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
+  },
+  {
+    "alert_id": "ALT-2026-00016",
+    "generated_at": "2026-07-06T19:17:09Z",
+    "username": "administrator",
+    "detections": [
+      "password_spraying"
+    ],
+    "detection_count": 1,
+    "risk_score": 35,
+    "severity": "Medium",
+    "mitre_attack": [
+      "T1110.003 - Brute Force: Password Spraying"
+    ],
+    "recommended_action": "Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
+  }
+]

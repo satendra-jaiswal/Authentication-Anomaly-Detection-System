@@ -1,0 +1,79 @@
+{
+  "brute_force": {
+    "technique_id":       "T1110",
+    "technique_name":     "Brute Force",
+    "tactic":             "Credential Access",
+    "url":                "https://attack.mitre.org/techniques/T1110/",
+    "recommended_action": "Lock account after threshold; enforce account lockout policy; enable MFA; block source IP temporarily."
+  },
+  "impossible_travel": {
+    "technique_id":       "T1078",
+    "technique_name":     "Valid Accounts",
+    "tactic":             "Defense Evasion, Persistence, Privilege Escalation, Initial Access",
+    "url":                "https://attack.mitre.org/techniques/T1078/",
+    "recommended_action": "Lock account immediately; verify with user via out-of-band contact; force MFA re-enrollment; review all recent sessions."
+  },
+  "credential_stuffing": {
+    "technique_id":       "T1110.004",
+    "technique_name":     "Brute Force: Credential Stuffing",
+    "tactic":             "Credential Access",
+    "url":                "https://attack.mitre.org/techniques/T1110/004/",
+    "recommended_action": "Block source IP; enforce CAPTCHA / rate limiting; notify all affected users; force password reset; check for breach exposure."
+  },
+  "off_hours": {
+    "technique_id":       "T1078",
+    "technique_name":     "Valid Accounts",
+    "tactic":             "Initial Access, Persistence",
+    "url":                "https://attack.mitre.org/techniques/T1078/",
+    "recommended_action": "Verify business justification with user; flag for manual SOC review; check subsequent actions in session."
+  },
+  "new_device": {
+    "technique_id":       "T1078.002",
+    "technique_name":     "Valid Accounts: Domain Accounts",
+    "tactic":             "Defense Evasion, Persistence, Privilege Escalation, Initial Access",
+    "url":                "https://attack.mitre.org/techniques/T1078/002/",
+    "recommended_action": "Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h."
+  },
+  "password_spraying": {
+    "technique_id":       "T1110.003",
+    "technique_name":     "Brute Force: Password Spraying",
+    "tactic":             "Credential Access",
+    "url":                "https://attack.mitre.org/techniques/T1110/003/",
+    "recommended_action": "Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
+  },
+  "mfa_bypass": {
+    "technique_id":       "T1111",
+    "technique_name":     "Multi-Factor Authentication Interception",
+    "tactic":             "Credential Access",
+    "url":                "https://attack.mitre.org/techniques/T1111/",
+    "recommended_action": "Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2."
+  },
+  "privilege_escalation": {
+    "technique_id":       "T1078.003",
+    "technique_name":     "Valid Accounts: Local Accounts",
+    "tactic":             "Privilege Escalation, Defense Evasion",
+    "url":                "https://attack.mitre.org/techniques/T1078/003/",
+    "recommended_action": "Revoke elevated session immediately; audit all admin actions in the last 24h; verify identity with user's manager; review role assignment history."
+  },
+  "account_takeover": {
+    "technique_id":       "T1078",
+    "technique_name":     "Valid Accounts",
+    "tactic":             "Initial Access, Persistence",
+    "url":                "https://attack.mitre.org/techniques/T1078/",
+    "recommended_action": "Lock account; contact user via phone/alternative email; force full credential reset including MFA; review all actions taken in session; file security incident."
+  },
+  "suspicious_ip": {
+    "technique_id":       "T1090",
+    "technique_name":     "Proxy",
+    "tactic":             "Command and Control, Defense Evasion",
+    "url":                "https://attack.mitre.org/techniques/T1090/",
+    "recommended_action": "Block IP range; geo-restrict if policy permits; review login for success vs failure; check for data exfiltration in subsequent actions; enrich with threat intel."
+  },
+  "multiple_failed_logins": {
+    "technique_id":       "T1110",
+    "technique_name":     "Brute Force",
+    "tactic":             "Credential Access",
+    "url":                "https://attack.mitre.org/techniques/T1110/",
+    "recommended_action": "Temporarily lock targeted account; alert user; implement CAPTCHA; block the IP subnet range; investigate botnet infrastructure."
+  }
+}

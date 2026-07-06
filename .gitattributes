@@ -1,0 +1,27 @@
+# Normalise line endings to LF in the repository (cross-platform safe)
+* text=auto
+
+# Python source — always LF
+*.py    text eol=lf
+
+# Config / data files — always LF
+*.yaml  text eol=lf
+*.json  text eol=lf
+*.toml  text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.sh    text eol=lf
+
+# Windows scripts — CRLF
+*.ps1   text eol=crlf
+*.bat   text eol=crlf
+
+# Makefile — must use tabs, LF
+Makefile text eol=lf
+
+# Binary files — no conversion
+*.png   binary
+*.jpg   binary
+*.gif   binary
+*.ico   binary
+*.whl   binary

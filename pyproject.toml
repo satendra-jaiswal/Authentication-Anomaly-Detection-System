@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "auth-anomaly-detector"
+version = "1.0.0"
+description = "Authentication log anomaly detection system with MITRE ATT&CK mapping and risk-based alert scoring."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = [
+    "cybersecurity", "siem", "ueba", "detection-engineering",
+    "mitre-attack", "log-analysis", "soc", "anomaly-detection",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+    "streamlit>=1.28.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+]
+
+[project.scripts]
+auth-anomaly-detector = "main:main"
+
+[project.urls]
+Homepage      = "https://github.com/satendra-jaiswal/auth-anomaly-detector"
+Repository    = "https://github.com/satendra-jaiswal/auth-anomaly-detector"
+Issues        = "https://github.com/satendra-jaiswal/auth-anomaly-detector/issues"
+Documentation = "https://github.com/satendra-jaiswal/auth-anomaly-detector/blob/main/ARCHITECTURE.md"
+
+[tool.pytest.ini_options]
+testpaths   = ["tests"]
+python_files = ["test_*.py"]
+addopts     = "-v --tb=short"
+
+[tool.ruff]
+line-length = 99
+target-version = "py310"
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
