@@ -91,10 +91,16 @@ def detect_account_takeover(
     results: List[dict] = []
     lookback = timedelta(minutes=lookback_minutes)
 
-    # Build a lookup: user → set of IPs used in successful logins
-    user_known_ips: dict = {}
+    # Build a lookup: user → chronological list of (timestamp, source_ip)
+    # for successful logins. We need timestamps (not just a flat set) so
+    # that "known IP" only counts logins that happened BEFORE the login
+    # being evaluated — otherwise a login is trivially "known" against
+    # itself, or (if naively excluded by value) every repeat IP looks new.
+    user_login_history: dict = {}
     for _, row in df[df["status"] == "success"].iterrows():
-        user_known_ips.setdefault(row["username"], set()).add(row["source_ip"])
+        user_login_history.setdefault(row["username"], []).append(
+            (row["timestamp"], row["source_ip"])
+        )
 
     # Build MFA history per user
     has_mfa_history: dict = {}
@@ -108,9 +114,13 @@ def detect_account_takeover(
         ts         = row["timestamp"]
         patterns   = []
 
-        # Signal 1: Never-seen IP for this user
-        known_ips  = user_known_ips.get(user, set()) - {ip}
-        is_new_ip  = ip not in known_ips
+        # Signal 1: Never-seen IP for this user, based on logins strictly
+        # before this one (prior IP usage, not the current row itself).
+        prior_ips = {
+            prior_ip for prior_ts, prior_ip in user_login_history.get(user, [])
+            if prior_ts < ts
+        }
+        is_new_ip = ip not in prior_ips
 
         if not is_new_ip:
             continue   # IP is known — not suspicious by this rule

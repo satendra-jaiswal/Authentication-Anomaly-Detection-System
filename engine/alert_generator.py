@@ -116,7 +116,8 @@ def generate_alerts(
         return []
 
     alerts = []
-    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now = datetime.now(timezone.utc)
+    generated_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     for idx, (user, detections) in enumerate(user_detections.items(), start=1):
         detections_list = sorted(detections)
@@ -137,7 +138,7 @@ def generate_alerts(
         ))
 
         alert = {
-            "alert_id":           f"ALT-2026-{idx:05d}",
+            "alert_id":           f"ALT-{now.year}-{idx:05d}",
             "generated_at":       generated_at,
             "username":           user,
             "detections":         detections_list,

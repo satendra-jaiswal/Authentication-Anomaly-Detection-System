@@ -1,7 +1,7 @@
 [
   {
     "alert_id": "ALT-2026-00001",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "carol",
     "detections": [
       "account_takeover",
@@ -31,7 +31,7 @@
   },
   {
     "alert_id": "ALT-2026-00002",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "dave",
     "detections": [
       "account_takeover",
@@ -58,7 +58,7 @@
   },
   {
     "alert_id": "ALT-2026-00003",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "alice",
     "detections": [
       "account_takeover",
@@ -87,7 +87,7 @@
   },
   {
     "alert_id": "ALT-2026-00004",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "erin",
     "detections": [
       "account_takeover",
@@ -114,7 +114,7 @@
   },
   {
     "alert_id": "ALT-2026-00005",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "grace",
     "detections": [
       "account_takeover",
@@ -139,7 +139,7 @@
   },
   {
     "alert_id": "ALT-2026-00007",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "heidi",
     "detections": [
       "account_takeover",
@@ -165,7 +165,7 @@
   },
   {
     "alert_id": "ALT-2026-00012",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "bob",
     "detections": [
       "account_takeover",
@@ -185,16 +185,15 @@
   },
   {
     "alert_id": "ALT-2026-00013",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "frank",
     "detections": [
-      "account_takeover",
       "mfa_bypass",
       "new_device",
       "off_hours",
       "password_spraying"
     ],
-    "detection_count": 5,
+    "detection_count": 4,
     "risk_score": 100,
     "severity": "Critical",
     "mitre_attack": [
@@ -203,11 +202,11 @@
       "T1110.003 - Brute Force: Password Spraying",
       "T1111 - Multi-Factor Authentication Interception"
     ],
-    "recommended_action": "Lock account; contact user via phone/alternative email; force full credential reset including MFA; review all actions taken in session; file security incident. | Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2. | Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h. | Verify business justification with user; flag for manual SOC review; check subsequent actions in session. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
+    "recommended_action": "Immediately revoke active sessions; force MFA re-enrollment; check for SIM-swap with carrier; review authenticator app activity; escalate to Tier 2. | Send device verification prompt to user; require step-up authentication; add device to watchlist for 72h. | Verify business justification with user; flag for manual SOC review; check subsequent actions in session. | Block source IP; alert all targeted users; enforce MFA organization-wide; review password policy; check for successful logins."
   },
   {
     "alert_id": "ALT-2026-00006",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "guest",
     "detections": [
       "credential_stuffing",
@@ -224,7 +223,7 @@
   },
   {
     "alert_id": "ALT-2026-00008",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "manager",
     "detections": [
       "credential_stuffing",
@@ -241,7 +240,7 @@
   },
   {
     "alert_id": "ALT-2026-00009",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "root",
     "detections": [
       "credential_stuffing",
@@ -258,7 +257,7 @@
   },
   {
     "alert_id": "ALT-2026-00010",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "support",
     "detections": [
       "credential_stuffing",
@@ -275,7 +274,7 @@
   },
   {
     "alert_id": "ALT-2026-00011",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "sysadmin",
     "detections": [
       "credential_stuffing"
@@ -290,7 +289,7 @@
   },
   {
     "alert_id": "ALT-2026-00014",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "admin",
     "detections": [
       "password_spraying"
@@ -305,7 +304,7 @@
   },
   {
     "alert_id": "ALT-2026-00015",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "helpdesk",
     "detections": [
       "password_spraying"
@@ -320,7 +319,7 @@
   },
   {
     "alert_id": "ALT-2026-00016",
-    "generated_at": "2026-07-06T19:17:09Z",
+    "generated_at": "2026-07-09T09:30:52Z",
     "username": "administrator",
     "detections": [
       "password_spraying"
